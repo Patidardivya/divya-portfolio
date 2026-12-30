@@ -1,0 +1,12 @@
+{
+  "title": "Divya Patidar | Full-Stack Developer",
+  "description": "Divya Patidar is a full-stack developer and computer science student at JECRC University. Explore MyTurn, her real-time queue management app, and download her resume.",
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "language": "en"
+}
