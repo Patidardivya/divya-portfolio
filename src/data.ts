@@ -69,7 +69,7 @@ export const myturn = {
   ],
   contributionNote: "",
   challenges: [
-    "Concurrency-safe token generation: PostgreSQL transactions prevent duplicate token allocation when many users join a queue simultaneously.",
+    "Preventing duplicate tokens when users join the same queue simultaneously.",
     "Keeping queue position and wait estimates consistent across clients in real time.",
     "Separating permissions and experiences for users, service providers and admins.",
   ],

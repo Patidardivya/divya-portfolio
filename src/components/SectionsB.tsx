@@ -190,7 +190,7 @@ export function Achievements() {
 const layers = [
   { label: "Frontend", tools: ["React.js", "Tailwind CSS", "Vite"], detail: "Customers can join a queue and track their estimated wait from the dashboard." },
   { label: "Backend", tools: ["Node.js", "Express.js", "Socket.IO"], detail: "The server sends live queue updates to customers and service providers." },
-  { label: "Database", tools: ["PostgreSQL", "Prisma ORM"], detail: "Transactions keep token numbers unique when multiple people join at once." },
+  { label: "Database", tools: ["PostgreSQL", "Prisma ORM"], detail: "Prisma saves tickets in PostgreSQL and retrieves the records used to calculate queue position." },
 ];
 
 export function Coding() {

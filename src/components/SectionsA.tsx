@@ -55,7 +55,7 @@ export function About() {
           </h2>
           <div className="space-y-4 mt-6 text-muted leading-[1.7]">
             <p>I’m Divya, a computer science student at JECRC University in Jaipur. I build web applications and spend a lot of time thinking about what happens behind the interface.</p>
-            <p>Take MyTurn. What happens when two people join the same queue at exactly the same time? I used <strong className="font-medium text-fg">PostgreSQL transactions</strong> to give each person a unique token and <strong className="font-medium text-fg">Socket.IO</strong> to keep their positions up to date.</p>
+            <p>Take MyTurn. What happens when two people join the same queue at exactly the same time? I tested concurrent requests and found that two users could receive the same token. The MyTurn case study explains how I reproduced this and what I’d change.</p>
             <p>Outside project work, I practice algorithms in C++, from traversing trees to solving dynamic programming problems.</p>
           </div>
           <div className="mt-5 flex flex-wrap gap-x-7 gap-y-1 text-sm font-medium">
@@ -98,7 +98,7 @@ const skillExamples: Record<string, string> = {
   code: "I use C++ for algorithm practice, JavaScript for web applications and SQL to work with relational data.",
   layout: "I built MyTurn’s customer dashboard in React so people can check their queue position and estimated wait on a phone or laptop.",
   server: "I built REST endpoints in Express and used Socket.IO to send queue updates without asking users to refresh the page.",
-  database: "I used PostgreSQL transactions to prevent duplicate tokens when people join the same queue at once. Prisma handles the database queries.",
+  database: "I used Prisma to save queue tickets in PostgreSQL and tested how the database handles two identical token numbers.",
   cpu: "I’ve solved more than 250 LeetCode problems in C++, including tree traversal, backtracking and dynamic programming.",
   tool: "I use Git and GitHub for version control. I deployed MyTurn on Render so visitors can try the application."
 };
@@ -188,6 +188,15 @@ function CaseStudy({ onClose }: { onClose: () => void }) {
           <div><p className="eyebrow">Case Study</p><h3 className="font-display text-4xl mt-2">{myturn.title}</h3><p className="grad-text font-display text-lg">{myturn.tagline}</p></div>
           <button onClick={onClose} aria-label="Close" className="glass w-11 h-11 rounded-full grid place-items-center shrink-0"><X className="w-5 h-5" /></button>
         </div>
+        <Block t="Queue test · PostgreSQL 17">
+          <div className="rounded-2xl border border-fg/10 bg-fg/5 p-4 space-y-3 text-sm leading-relaxed">
+            <p><strong>20 concurrent joins</strong> produced 20 saved tickets with 20 distinct tokens.</p>
+            <p><strong>Forced collision</strong> — two users received the same token. Both requests succeeded.</p>
+            <p className="text-muted">The transaction saves each ticket, but the database allows duplicate numbers. The proposed fix is a unique constraint per queue and a retry with a new number.</p>
+            <a href="/projects/myturn/queue-report.md" download className="inline-flex items-center gap-2 min-h-11 hover:underline" style={{color:"var(--highlight)"}}>Download test report <Download size={16}/></a>
+            <a href="/projects/myturn/queue-test.txt" download="report.cjs" className="ml-4 inline-flex items-center gap-2 min-h-11 hover:underline">Test script <Download size={16}/></a>
+          </div>
+        </Block>
         <Block t="Problem Statement"><p className="text-muted leading-relaxed">{myturn.problem}</p></Block>
         <Block t="Overview"><p className="text-muted leading-relaxed">{myturn.description}</p></Block>
         <Block t="Solution"><p className="text-muted leading-relaxed">{myturn.solution}</p></Block>
@@ -253,7 +262,7 @@ export function Projects() {
         </div>
         <div className="grid md:grid-cols-3 gap-6 mt-9 pt-7 border-t border-fg/10">
           {[
-            {icon: Database, title:"Unique tokens", detail:"PostgreSQL transactions prevent duplicate tokens when people join at the same time."},
+            {icon: Database, title:"Queue testing", detail:"20 concurrent joins produced 20 distinct tokens. A forced collision exposed a duplicate."},
             {icon: Zap, title:"Live updates", detail:"Socket.IO keeps queue positions and wait estimates current without a refresh."},
             {icon: Users, title:"Role-based access", detail:"Customers, providers and administrators each have their own views and permissions."}
           ].map(({icon:Icon,title,detail}) => <div key={title} className="flex gap-3">
