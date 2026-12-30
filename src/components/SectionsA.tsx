@@ -55,7 +55,7 @@ export function About() {
           </h2>
           <div className="space-y-4 mt-6 text-muted leading-[1.7]">
             <p>I’m Divya, a computer science student at JECRC University in Jaipur. I build web applications and spend a lot of time thinking about what happens behind the interface.</p>
-            <p>Take MyTurn. What happens when two people join the same queue at exactly the same time? I tested concurrent requests and found that two users could receive the same token. The MyTurn case study explains how I reproduced this and what I’d change.</p>
+            <p>Take MyTurn. What happens when two people join the same queue at exactly the same time? I tested concurrent requests and found that two users could receive the same token. I tested a fix that rejects duplicate numbers and retries with a new one.</p>
             <p>Outside project work, I practice algorithms in C++, from traversing trees to solving dynamic programming problems.</p>
           </div>
           <div className="mt-5 flex flex-wrap gap-x-7 gap-y-1 text-sm font-medium">
@@ -191,10 +191,10 @@ function CaseStudy({ onClose }: { onClose: () => void }) {
         <Block t="Queue test · PostgreSQL 17">
           <div className="rounded-2xl border border-fg/10 bg-fg/5 p-4 space-y-3 text-sm leading-relaxed">
             <p><strong>20 concurrent joins</strong> produced 20 saved tickets with 20 distinct tokens.</p>
-            <p><strong>Forced collision</strong> — two users received the same token. Both requests succeeded.</p>
-            <p className="text-muted">The transaction saves each ticket, but the database allows duplicate numbers. The proposed fix is a unique constraint per queue and a retry with a new number.</p>
+            <p><strong>Forced collision</strong> — the original code saved two tickets with the same number. With the fix, both requests succeeded with distinct numbers.</p>
+            <p className="text-muted">In local tests, PostgreSQL enforced uniqueness per queue. After five collisions the API returned HTTP 503 and saved no ticket. The fix is awaiting review in MyTurn PR #1.</p>
             <a href="/projects/myturn/queue-report.md" download className="inline-flex items-center gap-2 min-h-11 hover:underline" style={{color:"var(--highlight)"}}>Download test report <Download size={16}/></a>
-            <a href="/projects/myturn/queue-test.txt" download="report.cjs" className="ml-4 inline-flex items-center gap-2 min-h-11 hover:underline">Test script <Download size={16}/></a>
+            <a href="/projects/myturn/queue-test.txt" download="queue-tokens.cjs" className="ml-4 inline-flex items-center gap-2 min-h-11 hover:underline">Test script <Download size={16}/></a>
           </div>
         </Block>
         <Block t="Problem Statement"><p className="text-muted leading-relaxed">{myturn.problem}</p></Block>
@@ -262,7 +262,7 @@ export function Projects() {
         </div>
         <div className="grid md:grid-cols-3 gap-6 mt-9 pt-7 border-t border-fg/10">
           {[
-            {icon: Database, title:"Queue testing", detail:"20 concurrent joins produced 20 distinct tokens. A forced collision exposed a duplicate."},
+            {icon: Database, title:"Queue testing", detail:"A forced collision exposed a duplicate. With the fix, both users received distinct tokens."},
             {icon: Zap, title:"Live updates", detail:"Socket.IO keeps queue positions and wait estimates current without a refresh."},
             {icon: Users, title:"Role-based access", detail:"Customers, providers and administrators each have their own views and permissions."}
           ].map(({icon:Icon,title,detail}) => <div key={title} className="flex gap-3">
